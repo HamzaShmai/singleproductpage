@@ -1,4 +1,27 @@
 (function () {
+    /* Mega menu sidebar panels */
+    document.querySelectorAll(".mega-menu__inner--sidebar").forEach(function (wrap) {
+        var items = wrap.querySelectorAll(".mega-sidebar__item");
+        var panels = wrap.querySelectorAll(".mega-panel");
+
+        items.forEach(function (item) {
+            item.addEventListener("mouseenter", function () {
+                var id = item.getAttribute("data-mega-panel");
+                items.forEach(function (i) { i.classList.remove("is-active"); });
+                panels.forEach(function (p) {
+                    p.classList.remove("is-active");
+                    p.hidden = true;
+                });
+                item.classList.add("is-active");
+                var panel = document.getElementById(id);
+                if (panel) {
+                    panel.classList.add("is-active");
+                    panel.hidden = false;
+                }
+            });
+        });
+    });
+
     /* Quantity controls */
     var minus = document.querySelector(".quantity__minus");
     var plus = document.querySelector(".quantity__plus");

@@ -126,6 +126,8 @@ select {
 
 /* ===== Main header ===== */
 .main-header {
+    position: relative;
+    z-index: 50;
     border-bottom: 1px solid var(--border);
     padding: 18px 0;
 }
@@ -157,13 +159,17 @@ select {
     color: var(--green);
 }
 
-.main-nav ul {
+.main-nav__list {
     display: flex;
     align-items: center;
     gap: 26px;
 }
 
-.main-nav a {
+.main-nav__list > li {
+    position: static;
+}
+
+.main-nav__link {
     font-size: 13px;
     font-weight: 700;
     letter-spacing: 0.06em;
@@ -173,13 +179,239 @@ select {
     gap: 5px;
 }
 
-.main-nav a i {
+.main-nav__link i {
     font-size: 8px;
     color: #aaa;
 }
 
 .main-nav .nav-buy {
     color: var(--green);
+}
+
+.has-mega {
+    position: static;
+}
+
+.has-mega > .main-nav__link {
+    position: relative;
+    padding: 28px 0;
+    margin: -28px 0;
+}
+
+.has-mega:hover > .main-nav__link,
+.has-mega.is-open > .main-nav__link {
+    color: var(--green);
+}
+
+.has-mega:hover > .main-nav__link::after,
+.has-mega.is-open > .main-nav__link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 22px;
+    height: 2px;
+    background: var(--green);
+}
+
+/* ===== Mega menu ===== */
+.mega-menu {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    background: #fff;
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.12);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+    z-index: 200;
+    border-top: 1px solid #eee;
+}
+
+.has-mega:hover > .mega-menu,
+.has-mega.is-open > .mega-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.mega-menu__inner {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+.mega-menu__inner--cols {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    padding-top: 28px;
+    padding-bottom: 32px;
+}
+
+.mega-menu__inner--sidebar {
+    display: grid;
+    grid-template-columns: 210px 1fr;
+    min-height: 360px;
+    padding: 0;
+    max-width: none;
+}
+
+.mega-sidebar {
+    background: var(--green);
+    display: flex;
+    flex-direction: column;
+    padding: 18px 0;
+}
+
+.mega-sidebar__item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: #fff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: left;
+    padding: 14px 22px;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.mega-sidebar__item i {
+    font-size: 10px;
+    opacity: 0.85;
+}
+
+.mega-sidebar__item:hover,
+.mega-sidebar__item.is-active {
+    background: rgba(0, 0, 0, 0.12);
+}
+
+.mega-panels {
+    padding: 28px 30px 32px;
+    background: #fff;
+}
+
+.mega-panel {
+    display: none;
+}
+
+.mega-panel.is-active {
+    display: block;
+}
+
+.mega-panel__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.15fr;
+    gap: 28px;
+}
+
+.mega-panel__grid--3 {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.mega-col h5 {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: #333;
+    margin-bottom: 14px;
+}
+
+.mega-col ul li {
+    margin-bottom: 8px;
+}
+
+.mega-col ul a {
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0;
+    color: #777;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.mega-col ul a:hover {
+    color: var(--green);
+}
+
+.mega-badge {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #fff;
+    padding: 2px 5px;
+    border-radius: 2px;
+    line-height: 1.2;
+}
+
+.mega-badge--hot {
+    background: var(--green);
+}
+
+.mega-badge--best {
+    background: #e74c3c;
+}
+
+.mega-col--promo {
+    background: #f5f5f5;
+    padding: 18px;
+    margin: -8px 0;
+}
+
+.mega-promo {
+    text-align: left;
+}
+
+.mega-promo img {
+    width: 100%;
+    height: auto;
+    margin-bottom: 14px;
+    object-fit: cover;
+    max-height: 160px;
+}
+
+.mega-promo h4 {
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 600;
+    color: #333;
+    line-height: 1.35;
+    margin-bottom: 8px;
+}
+
+.mega-promo p {
+    font-size: 13px;
+    color: #888;
+    line-height: 1.5;
+    margin-bottom: 14px;
+}
+
+.mega-promo__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--green);
+    color: #fff !important;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    padding: 10px 22px;
+    border-radius: 20px;
+    transition: background 0.2s ease;
+}
+
+.mega-promo__btn:hover {
+    background: var(--green-dark);
+    color: #fff !important;
 }
 
 .header-actions {
