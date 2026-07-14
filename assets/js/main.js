@@ -1,4 +1,36 @@
 (function () {
+    /* Browse categories dropdown */
+    var catDropdown = document.querySelector(".categories-dropdown");
+    if (catDropdown) {
+        var catBtn = catDropdown.querySelector(".btn-categories");
+        var catItems = catDropdown.querySelectorAll(".cat-item.has-cat-mega");
+
+        if (catBtn) {
+            catBtn.addEventListener("click", function (e) {
+                e.stopPropagation();
+                catDropdown.classList.toggle("is-open");
+                catBtn.setAttribute(
+                    "aria-expanded",
+                    catDropdown.classList.contains("is-open") ? "true" : "false"
+                );
+            });
+        }
+
+        catItems.forEach(function (item) {
+            item.addEventListener("mouseenter", function () {
+                catItems.forEach(function (i) { i.classList.remove("is-active"); });
+                item.classList.add("is-active");
+            });
+        });
+
+        document.addEventListener("click", function (e) {
+            if (!catDropdown.contains(e.target)) {
+                catDropdown.classList.remove("is-open");
+                if (catBtn) catBtn.setAttribute("aria-expanded", "false");
+            }
+        });
+    }
+
     /* Mega menu sidebar panels */
     document.querySelectorAll(".mega-menu__inner--sidebar").forEach(function (wrap) {
         var items = wrap.querySelectorAll(".mega-sidebar__item");

@@ -585,11 +585,291 @@ $page_title = ($product['name'] ?? 'Product') . ' – impleway.';
 <!-- Search / categories bar -->
 <div class="search-bar">
     <div class="container search-bar__inner">
-        <button type="button" class="btn-categories">
-            <i class="fa-solid fa-bars"></i>
-            BROWSE CATEGORIES
-            <i class="fa-solid fa-chevron-down"></i>
-        </button>
+        <div class="categories-dropdown">
+            <button type="button" class="btn-categories" aria-expanded="false" aria-controls="cat-menu">
+                <i class="fa-solid fa-bars"></i>
+                BROWSE CATEGORIES
+                <i class="fa-solid fa-chevron-down"></i>
+            </button>
+
+            <div class="cat-menu" id="cat-menu">
+                <ul class="cat-list">
+                    <li class="cat-item has-cat-mega">
+                        <a href="#">
+                            <span class="cat-item__left"><i class="fa-solid fa-couch"></i> Furniture</span>
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </a>
+                        <div class="cat-mega">
+                            <div class="cat-mega__cols">
+                                <div class="cat-mega__col">
+                                    <a href="#" class="cat-mega__thumb">
+                                        <img src="assets/images/categories/clocks.jpg" alt="Clocks">
+                                    </a>
+                                    <h5>CLOCKS</h5>
+                                    <ul>
+                                        <li><a href="#">Mantel Clocks</a></li>
+                                        <li><a href="#">Anniversary Clocks</a></li>
+                                        <li><a href="#">Wall Clocks</a></li>
+                                        <li><a href="#">Digital Clocks</a></li>
+                                        <li><a href="#">Travel and Alarm</a></li>
+                                    </ul>
+                                </div>
+                                <div class="cat-mega__col">
+                                    <a href="#" class="cat-mega__thumb">
+                                        <img src="assets/images/categories/tabletop.jpg" alt="Tabletop">
+                                    </a>
+                                    <h5>TABLETOP</h5>
+                                    <ul>
+                                        <li><a href="#">Pepper Shakers</a></li>
+                                        <li><a href="#">Spice Jars</a></li>
+                                        <li><a href="#">Dish Drainers</a></li>
+                                        <li><a href="#">Cocktail Shakers</a></li>
+                                        <li><a href="#">Utensil Holders</a></li>
+                                    </ul>
+                                </div>
+                                <div class="cat-mega__col">
+                                    <a href="#" class="cat-mega__thumb">
+                                        <img src="assets/images/categories/kitchen.jpg" alt="Kitchen">
+                                    </a>
+                                    <h5>KITCHEN</h5>
+                                    <ul>
+                                        <li><a href="#">Oil Vinegar Sets</a></li>
+                                        <li><a href="#">Bottle Racks</a></li>
+                                        <li><a href="#">Chopping Boards</a></li>
+                                        <li><a href="#">Vacuum Flasks</a></li>
+                                        <li><a href="#">Utensil Holders</a></li>
+                                    </ul>
+                                </div>
+                                <div class="cat-mega__col">
+                                    <a href="#" class="cat-mega__thumb">
+                                        <img src="assets/images/categories/lighting.jpg" alt="Lighting">
+                                    </a>
+                                    <h5>LIGHTING</h5>
+                                    <ul>
+                                        <li><a href="#">Interior Lighting</a></li>
+                                        <li><a href="#">Ceiling Lamps</a></li>
+                                        <li><a href="#">Wall Lamps</a></li>
+                                        <li><a href="#">Floor Lamps</a></li>
+                                        <li><a href="#">Outdoor Lighting</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="cat-mega__brands">
+                                <span>ALESSI</span>
+                                <span>eva solo</span>
+                                <span>FLOS</span>
+                                <span>HAY</span>
+                                <span>vitra</span>
+                                <span>MUUTO</span>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="cat-item has-cat-mega">
+                        <a href="#">
+                            <span class="cat-item__left"><i class="fa-solid fa-utensils"></i> Cooking</span>
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </a>
+                        <div class="cat-mega">
+                            <div class="cat-mega__cols">
+                                <div class="cat-mega__col">
+                                    <h5>COOKWARE</h5>
+                                    <ul>
+                                        <li><a href="#">Pots &amp; Pans</a></li>
+                                        <li><a href="#">Bakeware</a></li>
+                                        <li><a href="#">Knives</a></li>
+                                        <li><a href="#">Cutting Boards</a></li>
+                                        <li><a href="#">Utensils</a></li>
+                                    </ul>
+                                </div>
+                                <div class="cat-mega__col">
+                                    <h5>APPLIANCES</h5>
+                                    <ul>
+                                        <li><a href="#">Blenders</a></li>
+                                        <li><a href="#">Toasters</a></li>
+                                        <li><a href="#">Coffee Makers</a></li>
+                                        <li><a href="#">Mixers</a></li>
+                                        <li><a href="#">Kettles</a></li>
+                                    </ul>
+                                </div>
+                                <div class="cat-mega__col">
+                                    <h5>DINING</h5>
+                                    <ul>
+                                        <li><a href="#">Plates</a></li>
+                                        <li><a href="#">Bowls</a></li>
+                                        <li><a href="#">Glasses</a></li>
+                                        <li><a href="#">Cutlery</a></li>
+                                        <li><a href="#">Serveware</a></li>
+                                    </ul>
+                                </div>
+                                <div class="cat-mega__col">
+                                    <h5>STORAGE</h5>
+                                    <ul>
+                                        <li><a href="#">Food Containers</a></li>
+                                        <li><a href="#">Jars</a></li>
+                                        <li><a href="#">Organizers</a></li>
+                                        <li><a href="#">Racks</a></li>
+                                        <li><a href="#">Bins</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="cat-mega__brands">
+                                <span>ALESSI</span>
+                                <span>eva solo</span>
+                                <span>FLOS</span>
+                                <span>HAY</span>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="cat-item has-cat-mega">
+                        <a href="#">
+                            <span class="cat-item__left"><i class="fa-solid fa-gift"></i> Accessories</span>
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </a>
+                        <div class="cat-mega">
+                            <div class="cat-mega__cols cat-mega__cols--3">
+                                <div class="cat-mega__col">
+                                    <h5>BAGS</h5>
+                                    <ul>
+                                        <li><a href="#">Handbags</a></li>
+                                        <li><a href="#">Backpacks</a></li>
+                                        <li><a href="#">Wallets</a></li>
+                                        <li><a href="#">Travel Bags</a></li>
+                                    </ul>
+                                </div>
+                                <div class="cat-mega__col">
+                                    <h5>JEWELRY</h5>
+                                    <ul>
+                                        <li><a href="#">Necklaces</a></li>
+                                        <li><a href="#">Bracelets</a></li>
+                                        <li><a href="#">Earrings</a></li>
+                                        <li><a href="#">Rings</a></li>
+                                    </ul>
+                                </div>
+                                <div class="cat-mega__col">
+                                    <h5>OTHER</h5>
+                                    <ul>
+                                        <li><a href="#">Scarves</a></li>
+                                        <li><a href="#">Hats</a></li>
+                                        <li><a href="#">Belts</a></li>
+                                        <li><a href="#">Sunglasses</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="cat-item has-cat-mega">
+                        <a href="#">
+                            <span class="cat-item__left"><i class="fa-solid fa-shirt"></i> Fashion</span>
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </a>
+                        <div class="cat-mega">
+                            <div class="cat-mega__cols cat-mega__cols--3">
+                                <div class="cat-mega__col">
+                                    <h5>MEN</h5>
+                                    <ul>
+                                        <li><a href="#">T-Shirts</a></li>
+                                        <li><a href="#">Shirts</a></li>
+                                        <li><a href="#">Jeans</a></li>
+                                        <li><a href="#">Jackets</a></li>
+                                    </ul>
+                                </div>
+                                <div class="cat-mega__col">
+                                    <h5>WOMEN</h5>
+                                    <ul>
+                                        <li><a href="#">Dresses</a></li>
+                                        <li><a href="#">Tops</a></li>
+                                        <li><a href="#">Skirts</a></li>
+                                        <li><a href="#">Activewear</a></li>
+                                    </ul>
+                                </div>
+                                <div class="cat-mega__col">
+                                    <h5>KIDS</h5>
+                                    <ul>
+                                        <li><a href="#">Boys</a></li>
+                                        <li><a href="#">Girls</a></li>
+                                        <li><a href="#">Baby</a></li>
+                                        <li><a href="#">Shoes</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="cat-item">
+                        <a href="#">
+                            <span class="cat-item__left"><i class="fa-regular fa-clock"></i> Clocks</span>
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </a>
+                    </li>
+                    <li class="cat-item">
+                        <a href="#">
+                            <span class="cat-item__left"><i class="fa-regular fa-lightbulb"></i> Lighting</span>
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </a>
+                    </li>
+                    <li class="cat-item">
+                        <a href="#">
+                            <span class="cat-item__left"><i class="fa-solid fa-puzzle-piece"></i> Toys</span>
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </a>
+                    </li>
+                    <li class="cat-item">
+                        <a href="#">
+                            <span class="cat-item__left"><i class="fa-regular fa-hand"></i> Hand Made</span>
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </a>
+                    </li>
+                    <li class="cat-item">
+                        <a href="#">
+                            <span class="cat-item__left"><i class="fa-solid fa-cube"></i> Minimalism</span>
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </a>
+                    </li>
+                    <li class="cat-item has-cat-mega">
+                        <a href="#">
+                            <span class="cat-item__left"><i class="fa-solid fa-tv"></i> Electronics</span>
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </a>
+                        <div class="cat-mega">
+                            <div class="cat-mega__cols cat-mega__cols--3">
+                                <div class="cat-mega__col">
+                                    <h5>COMPUTERS</h5>
+                                    <ul>
+                                        <li><a href="#">Laptops</a></li>
+                                        <li><a href="#">Desktops</a></li>
+                                        <li><a href="#">Monitors</a></li>
+                                        <li><a href="#">Accessories</a></li>
+                                    </ul>
+                                </div>
+                                <div class="cat-mega__col">
+                                    <h5>PHONES</h5>
+                                    <ul>
+                                        <li><a href="#">Smartphones</a></li>
+                                        <li><a href="#">Cases</a></li>
+                                        <li><a href="#">Chargers</a></li>
+                                        <li><a href="#">Headphones</a></li>
+                                    </ul>
+                                </div>
+                                <div class="cat-mega__col">
+                                    <h5>HOME TECH</h5>
+                                    <ul>
+                                        <li><a href="#">Smart Home</a></li>
+                                        <li><a href="#">Cameras</a></li>
+                                        <li><a href="#">Audio</a></li>
+                                        <li><a href="#">Gaming</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="cat-item">
+                        <a href="#">
+                            <span class="cat-item__left"><i class="fa-solid fa-car"></i> Cars</span>
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
 
         <form class="search-form" action="#" method="get" role="search">
             <input type="search" name="s" placeholder="Search for products" aria-label="Search for products">
